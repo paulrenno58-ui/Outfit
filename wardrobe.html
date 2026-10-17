@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f5f4f1"><title>Outfit of the Day</title>
+<style>
+:root{--bg:#f5f4f1;--card:#fff;--tx:#161616;--mut:#8a8a85;--ac:#161616;--on:#fff;--ln:#e9e7e2}
+@media (prefers-color-scheme:dark){:root{--bg:#101010;--card:#1b1b1b;--tx:#f2f2ef;--mut:#8f8f8a;--ac:#f2f2ef;--on:#101010;--ln:#2a2a2a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding:max(18px,env(safe-area-inset-top)) 18px 110px;max-width:520px;margin:0 auto}
+.date{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.wx{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 0 22px}
+.temp{font-family:Georgia,serif;font-size:64px;line-height:1;font-weight:400}
+.sky{text-align:right;font-size:15px}.sky small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
+.look{font-family:Georgia,serif;font-style:italic;font-size:20px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.45}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.out figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--card)}
+.out img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.out figcaption{position:absolute;left:10px;bottom:10px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:var(--card);color:var(--tx);padding:4px 9px;border-radius:99px}
+.btn{width:100%;border:0;background:var(--ac);color:var(--on);font-size:16px;font-weight:600;padding:16px;border-radius:16px;margin-top:14px;cursor:pointer}
+.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln);font-weight:500;padding:12px;font-size:14px;margin-top:8px}
+.empty{background:var(--card);border-radius:18px;padding:28px 20px;text-align:center;color:var(--mut);line-height:1.5}
+details{margin-top:18px;color:var(--mut);font-size:13px}summary{cursor:pointer}
+.adj{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+input[type=number],select{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px;font-size:14px}
+input[type=number]{width:76px}
+.pill{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 13px;font-size:13px;cursor:pointer}
+.pill.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:6px 0 14px}
+.add{background:var(--card);border-radius:18px;padding:14px;margin-bottom:14px}
+.add .adj{margin:0 0 12px}.add label.f{display:block;text-align:center;background:var(--ac);color:var(--on);padding:14px;border-radius:14px;font-weight:600;cursor:pointer}
+.chk{font-size:13px;color:var(--mut)}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.filters .pill{flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{background:var(--card);border-radius:16px;overflow:hidden}
+.it img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.it .m{padding:8px;display:grid;gap:6px}.it select{width:100%;padding:6px;font-size:12px}
+.it .x{background:none;border:0;color:var(--mut);font-size:12px;padding:4px;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:14px 0 12px;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+nav button.on{color:var(--tx);font-weight:700}
+</style></head><body>
+<div id="v1">
+ <div class="date" id="date"></div>
+ <div class="wx"><div class="temp" id="tt">--</div><div class="sky" id="sky">Loading…<small id="place"></small><button class="pill" id="loc" style="margin-top:10px">📍 Refresh location</button></div></div>
+ <div id="result"></div>
+ <button class="btn" id="again">Not feeling it — next outfit</button>
+ <a class="btn ghost" id="rate" href="https://claude.ai/artifact/3mnnKnUmhGyVVQyx7tTAF1" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">📸 Rate my outfit (opens Claude)</a>
+ <details><summary>Adjust weather</summary>
+  <div class="adj"><input type="number" id="temp" inputmode="numeric"><button class="pill" id="unit"></button></div>
+  <div class="adj" id="conds"></div>
+  <div class="adj"><button class="pill" id="refresh">📍 Update from my location</button></div>
+  <div class="adj"><input type="text" id="city" placeholder="Type your city" style="flex:1;min-width:0;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px;font-size:14px"><button class="pill" id="setcity">Set city</button></div>
+ </details>
+</div>
+<div id="v2" hidden>
+ <h2>My wardrobe</h2>
+ <div class="add">
+  <div class="adj"><select id="ncat"></select>
+   <select id="nw"><option value="1">Light</option><option value="2" selected>Medium</option><option value="3">Warm</option></select>
+   <label class="chk"><input type="checkbox" id="nwp"> Waterproof</label></div>
+  <label class="f">+ Add photos<input type="file" id="file" accept="image/*" multiple hidden></label>
+ </div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</div>
+<nav><button id="t1" class="on">Today</button><button id="t2">Wardrobe</button></nav>
+<script>
+const CATS=["Top","Bottom","Dress","Outerwear","Shoes"];
+const CONDS=[["☀️","Sunny"],["⛅","Cloudy"],["🌧️","Rain"],["❄️","Snow"],["💨","Windy"]];
+let S={items:[],t:20,unit:"C",cond:"Sunny",n:0,seen:[],place:""},F="All";
+try{const r=localStorage.getItem("ootd-v2")||localStorage.getItem("wardrobe-v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("ootd-v2",JSON.stringify(S))}catch(e){alert("Storage is full — remove a few photos.")}};
+const $=id=>document.getElementById(id);
+const tC=()=>S.unit==="C"?S.t:(S.t-32)*5/9;
+$("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+function show(n){$("v1").hidden=n!=1;$("v2").hidden=n!=2;$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";scrollTo(0,0);n==1?suggest():grid()}
+$("t1").onclick=()=>show(1);$("t2").onclick=()=>show(2);
+function wx(){const e=(CONDS.find(c=>c[1]===S.cond)||[""])[0];$("tt").textContent=Math.round(S.t)+"°";$("sky").firstChild.textContent=e+" "+S.cond;$("place").textContent=S.place||"";$("temp").value=Math.round(S.t);$("unit").textContent="°"+S.unit+" → °"+(S.unit==="C"?"F":"C");
+ $("conds").innerHTML="";CONDS.forEach(([e,n])=>{const b=document.createElement("button");b.className="pill"+(S.cond===n?" on":"");b.textContent=e+" "+n;b.onclick=()=>{S.cond=n;save();wx();suggest()};$("conds").appendChild(b)})}
+$("temp").oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){S.t=v;save();$("tt").textContent=Math.round(v)+"°";suggest()}};
+$("unit").onclick=()=>{if(S.unit==="C"){S.t=Math.round(S.t*9/5+32);S.unit="F"}else{S.t=Math.round((S.t-32)*5/9);S.unit="C"}save();wx();suggest()};
+async function load(lat,lon,place){const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto");const c=(await r.json()).current,w=c.weather_code;
+ S.cond=[71,73,75,77,85,86].includes(w)?"Snow":(w>=51&&w<=67)||(w>=80&&w<=82)||w>=95?"Rain":w<=1?"Sunny":"Cloudy";
+ if(c.wind_speed_10m>30&&S.cond!=="Rain"&&S.cond!=="Snow")S.cond="Windy";
+ S.t=S.unit==="C"?Math.round(c.temperature_2m):Math.round(c.temperature_2m*9/5+32);S.place=place||"Your location";save();wx();suggest()}
+async function byIP(){try{const j=await (await fetch("https://ipapi.co/json/")).json();if(j.latitude)await load(j.latitude,j.longitude,[j.city,j.country_name].filter(Boolean).join(", "))}catch(e){$("place").textContent="Weather unavailable — adjust below"}}
+function auto(){if(S.loc)return load(S.loc[0],S.loc[1],S.place).catch(()=>{});if(!navigator.geolocation)return byIP();navigator.geolocation.getCurrentPosition(p=>load(p.coords.latitude,p.coords.longitude,"Near you").catch(byIP),byIP,{timeout:10000,enableHighAccuracy:true,maximumAge:60000})}
+$("refresh").onclick=()=>{S.loc=null;save();auto()};
+$("loc").onclick=()=>{S.loc=null;save();$("place").textContent="Updating location…";auto()};
+$("setcity").onclick=async()=>{const q=$("city").value.trim();if(!q)return;try{const j=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(q))).json();const r=j.results&&j.results[0];if(!r){$("place").textContent="City not found";return}S.loc=[r.latitude,r.longitude];await load(r.latitude,r.longitude,r.name+(r.country?", "+r.country:""))}catch(e){$("place").textContent="Couldn't find that city"}};
+CATS.forEach(c=>{const o=document.createElement("option");o.textContent=c;$("ncat").appendChild(o)});
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const m=360,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);
+ const w=c.width,h=c.height,p=x.getImageData(w*.25|0,h*.25|0,Math.max(1,w/2|0),Math.max(1,h/2|0)).data;let r=0,g=0,b=0,n=0;for(let i=0;i<p.length;i+=16){r+=p[i];g+=p[i+1];b+=p[i+2];n++}r/=n*255;g/=n*255;b/=n*255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,dl=mx-mn;let hh=0,sa=0;if(dl){sa=dl/(1-Math.abs(2*l-1));hh=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;hh=(hh*60+360)%360}
+ res({d:c.toDataURL("image/jpeg",.7),col:[hh,sa,l]})};im.onerror=()=>res(null);im.src=URL.createObjectURL(f)})}
+$("file").onchange=async e=>{for(const f of e.target.files){const d=await shrink(f);if(d)S.items.push({id:Date.now()+Math.random(),img:d.d,col:d.col,cat:$("ncat").value,w:+$("nw").value,wp:$("nwp").checked})}e.target.value="";save();grid()};
+function grid(){const fl=$("filters");fl.innerHTML="";["All",...CATS].forEach(c=>{const b=document.createElement("button");b.className="pill"+(F===c?" on":"");b.textContent=c;b.onclick=()=>{F=c;grid()};fl.appendChild(b)});
+ const g=$("grid");g.innerHTML="";const l=S.items.filter(i=>F==="All"||i.cat===F);
+ if(!l.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">Nothing here yet.<br>Choose a type above and add photos.</div>';return}
+ l.forEach(it=>{const d=document.createElement("div");d.className="it";
+ d.innerHTML='<img src="'+it.img+'" alt=""><div class="m"><select data-k="cat">'+CATS.map(c=>"<option"+(c===it.cat?" selected":"")+">"+c+"</option>").join("")+'</select><select data-k="w">'+[["1","Light"],["2","Medium"],["3","Warm"]].map(([v,n])=>"<option value="+v+(+v===it.w?" selected":"")+">"+n+"</option>").join("")+'</select><label class="chk"><input type="checkbox" data-k="wp"'+(it.wp?" checked":"")+'> Waterproof</label><button class="x" data-k="del">Remove</button></div>';
+ d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;el.onchange=()=>{if(k==="cat"){it.cat=el.value;save();grid();return}if(k==="w")it.w=+el.value;if(k==="wp")it.wp=el.checked;save()};if(k==="del")el.onclick=()=>{S.items=S.items.filter(x=>x!==it);save();grid()}});
+ g.appendChild(d)})}
+const rnd=s=>{const x=Math.sin(s)*10000;return x-Math.floor(x)};
+const neu=i=>!i.col||i.col[1]<.18||i.col[2]<.15||i.col[2]>.88;
+function harm(a,b){if(neu(a)||neu(b))return 1.5;let d=Math.abs(a.col[0]-b.col[0]);d=d>180?360-d:d;return d<30?1:d>150?1.2:-1.5}
+function pick(cat,target,wet,seed,ref=[]){const l=S.items.filter(i=>i.cat===cat);if(!l.length)return null;let best=null,bs=-99;
+ l.forEach((i,k)=>{const sc=-Math.abs(i.w-target)*2+(wet?(i.wp?2:-1):0)+rnd(seed+k*7.3+i.id%97)*1.2+ref.reduce((a,r)=>a+harm(i,r),0)-((S.seen||[]).includes(i.id)?2.5:0);if(sc>bs){bs=sc;best=i}});return best}
+function suggest(){const R=$("result");
+ if(!S.items.length){R.innerHTML='<div class="empty">Your wardrobe is empty.<br>Open <b>Wardrobe</b> and add photos of your clothes.</div>';return}
+ const t=tC(),wet=/Rain|Snow/.test(S.cond),d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate()+S.n*13;
+ const top=t<8?3:t<18?2:1,bot=t<8?3:t<20?2:1,out=t<5?3:t<16?2:1,needOut=t<16||wet||(S.cond==="Windy"&&t<22);
+ const P=[];const ch=()=>P.map(p=>p[1]).filter(Boolean);
+ if(t>=16&&S.items.some(i=>i.cat==="Dress")&&rnd(seed)>.5)P.push(["Dress",pick("Dress",top,wet,seed)]);else{P.push(["Top",pick("Top",top,wet,seed+1)]);P.push(["Bottom",pick("Bottom",bot,wet,seed+2,ch())])}
+ if(needOut)P.push(["Outerwear",pick("Outerwear",out,wet,seed+3,ch())]);
+ P.push(["Shoes",pick("Shoes",bot,wet,seed+4,ch())]);
+ const have=P.filter(p=>p[1]);S.cur=have.map(p=>p[1].id);
+ const nc=have.filter(p=>!neu(p[1])).length,look=nc===0?"Tonal neutrals":nc===1?"One colour pop":"Colour-blocked";
+ const tips=[];if(wet)tips.push("take an umbrella");if(t<3)tips.push("add a hat and gloves");if(t>28)tips.push("stay light, drink water");if(S.cond==="Sunny"&&t>20)tips.push("sunglasses");
+ const miss=P.filter(p=>!p[1]).map(p=>p[0].toLowerCase());
+ R.innerHTML='<p class="look">'+look+'</p><p class="sub">'+(tips.length?tips.join(" · ")[0].toUpperCase()+tips.join(" · ").slice(1):"Ready for the day")+(miss.length?" · no "+miss.join("/")+" added yet":"")+'</p><div class="out">'+have.map(p=>'<figure><img src="'+p[1].img+'" alt=""><figcaption>'+p[0]+"</figcaption></figure>").join("")+"</div>"}
+$("again").onclick=()=>{S.seen=(S.seen||[]).concat(S.cur||[]).slice(-14);S.n++;save();suggest()};
+wx();suggest();auto();document.addEventListener("visibilitychange",()=>{if(!document.hidden)auto()});setInterval(auto,1800000);
+</script></body></html>

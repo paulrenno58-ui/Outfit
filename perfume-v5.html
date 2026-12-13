@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#c86bd6"><meta name="color-scheme" content="light">
+<title>Aura — Perfume of the Day</title>
+<style>
+:root{color-scheme:light;--bg1:#fff3f8;--bg2:#f1e9ff;--card:rgba(255,255,255,.84);--tx:#2a1b33;--mut:#8f8199;--ln:#efe3f5;--a1:#ff6fa5;--a2:#9b6bff;--sh:0 10px 30px rgba(150,80,170,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg1)}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;padding:max(16px,env(safe-area-inset-top)) 16px 120px;max-width:520px;margin:0 auto;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.4;z-index:-1;pointer-events:none}
+.b1{width:260px;height:260px;background:#ff9ac4;top:-60px;right:-80px}.b2{width:300px;height:300px;background:#b58bff;bottom:60px;left:-130px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+.brand{font-family:Georgia,serif;font-size:23px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-size:19px;box-shadow:var(--sh)}
+.tag{font-size:12px;color:var(--mut)}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:22px;color:#fff;box-shadow:var(--sh);margin-bottom:6px;background:linear-gradient(135deg,#ffb347,#ff7a59);transition:background .4s}
+.hero.night{background:linear-gradient(135deg,#1b1f4b,#6a45b5)}.hero.cloud{background:linear-gradient(135deg,#8ea6c4,#5d7a9c)}.hero.rain{background:linear-gradient(135deg,#5a7d99,#2f4a66)}.hero.snow{background:linear-gradient(135deg,#a9c6e0,#6f98c4)}.hero.wind{background:linear-gradient(135deg,#7bc4b0,#3f917f)}
+.hero::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14);top:-70px;right:-50px}
+.hero::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1);bottom:-45px;left:35%}
+.hero>*{position:relative;z-index:1}
+.deco{position:absolute!important;right:20px;top:18px;font-size:68px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hdate{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+.temp{font-family:Georgia,serif;font-size:80px;line-height:1;margin:8px 0 4px}
+.sky{font-size:18px;font-weight:600}.sky small{display:block;font-weight:400;opacity:.9;font-size:13px;margin-top:3px}
+.sbadge{display:inline-block;margin-top:10px;background:rgba(255,255,255,.24);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.hbtn{margin-top:14px;border:0;background:rgba(255,255,255,.24);color:#fff;border-radius:99px;padding:10px 15px;font-size:13px;font-weight:600;cursor:pointer}
+.sec{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin:20px 4px 10px;font-weight:600}
+.sec::before{content:"✦ ";color:var(--a1)}
+.pill{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:9px 14px;font-size:13px;cursor:pointer;font-weight:500}
+.pill.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(155,107,255,.35)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.filters .pill{flex:none}
+.adj{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input[type=number],input[type=text],select{background:#fff;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:14px}
+input[type=number]{width:80px}
+#result{background:var(--card);border:1px solid var(--ln);border-radius:28px;padding:16px;box-shadow:var(--sh)}
+.pick{display:flex;gap:14px;align-items:center;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.bottle{flex:none;width:112px;height:140px;border-radius:22px;background:linear-gradient(135deg,#ffe3f0,#e7dcff);display:grid;place-items:center;font-size:56px;overflow:hidden;box-shadow:var(--sh)}
+.bottle img{width:100%;height:100%;object-fit:cover}
+.pname{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.15}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.badge{font-size:11px;letter-spacing:.5px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;padding:4px 10px;border-radius:99px;font-weight:600}
+.badge.o{background:#fff;color:var(--tx);border:1px solid var(--ln)}
+.why{font-size:13px;color:var(--mut);line-height:1.5;margin:12px 2px 0}
+.alts{margin-top:14px;border-top:1px dashed var(--ln);padding-top:12px}
+.alt{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0}.alt i{font-style:normal;font-size:20px}.alt span{color:var(--mut);font-size:12px;margin-left:auto}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;line-height:1.5}.empty::before{content:"🧴";display:block;font-size:46px;margin-bottom:8px}
+.btn{width:100%;border:0;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:16px;font-weight:700;padding:16px;border-radius:20px;margin-top:14px;cursor:pointer;box-shadow:0 10px 22px rgba(155,107,255,.35)}
+details{margin-top:16px;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:14px;color:var(--mut);font-size:13px}summary{cursor:pointer;font-weight:600}
+.whead{display:flex;align-items:baseline;justify-content:space-between;margin:6px 4px 14px}
+h2{font-family:Georgia,serif;font-weight:700;font-size:30px;margin:0}.count{color:var(--mut);font-size:13px}
+.add{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.add .sec{margin:0 0 10px}
+.photo{display:block;text-align:center;border:1px dashed var(--ln);color:var(--mut);padding:11px;border-radius:14px;margin-top:8px;font-size:13px;cursor:pointer;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.it{background:var(--card);border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
+.it .pic{aspect-ratio:1;background:linear-gradient(135deg,#ffe3f0,#e7dcff);display:grid;place-items:center;font-size:54px}.it .pic img{width:100%;height:100%;object-fit:cover}
+.it .m{padding:10px;display:grid;gap:6px}.it .nm{font-weight:700;font-size:14px}.it select{width:100%;padding:7px;font-size:12px}
+.best{font-size:11px;color:var(--mut);line-height:1.45}
+.it .x{background:none;border:0;color:#e0556b;font-size:12px;padding:4px;cursor:pointer;font-weight:600}
+.rev{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px;font-size:13px;line-height:1.5;margin-bottom:10px}.sm:empty{display:none}
+nav{position:fixed;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--ln);border-radius:28px;box-shadow:var(--sh);display:flex;padding:6px;gap:6px}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 0;font-size:12px;font-weight:600;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div id="v1">
+ <div class="top"><div class="brand"><div class="logo">🧴</div>Aura</div><div class="tag">your daily scent</div></div>
+ <div class="hero" id="hero">
+  <div class="deco" id="deco">☀️</div>
+  <div class="hdate" id="date"></div>
+  <div class="temp" id="tt">--</div>
+  <div class="sky" id="sky">Loading…<small id="place"></small></div>
+  <div class="sbadge" id="season"></div>
+  <button class="hbtn" id="loc">📍 Refresh location</button>
+ </div>
+ <div class="sec">Occasion</div>
+ <div class="filters" id="occs"></div>
+ <div class="adj" style="margin-top:0"><input type="text" id="occtxt" placeholder="Or type where you’re going: school, gym, dinner…" style="flex:1;min-width:0"><button class="pill" id="occgo">Go</button></div>
+ <div class="sec">Today’s scent</div>
+ <div id="result"></div>
+ <button class="btn" id="again">🙅 Not in the mood for this one</button>
+ <details><summary>⚙️ Adjust weather</summary>
+  <div class="adj"><input type="number" id="temp" inputmode="numeric"><button class="pill" id="unit"></button></div>
+  <div class="adj" id="conds"></div>
+  <div class="adj"><button class="pill" id="dn"></button></div>
+  <div class="adj"><button class="pill" id="refresh">📍 Update from my location</button></div>
+  <div class="adj"><input type="text" id="city" placeholder="Type your city" style="flex:1;min-width:0"><button class="pill" id="setcity">Set city</button></div>
+ </details>
+</div>
+<div id="v2" hidden>
+ <div class="whead"><h2>My perfumes</h2><span class="count" id="count"></span></div>
+ <div class="add">
+  <div class="sec">Add a perfume</div>
+  <a class="pill" href="https://claude.ai/artifact/3mnnKnUmhGyVVQyx7tTAF1#perfume" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">✨ Take a photo — Claude fills it in</a>
+  <div class="rev" id="banner" hidden></div>
+  <input type="text" id="nname" placeholder="Name, e.g. Sauvage, Chance, Oud…" style="width:100%">
+  <div class="adj"><select id="nfam"></select><select id="nstr"><option>Light</option><option selected>Medium</option><option>Strong</option></select></div>
+  <label class="photo" id="plab">📷 Add a photo (optional)<input type="file" id="nfile" accept="image/*" hidden></label>
+  <button class="btn" id="addp" style="margin-top:12px">+ Add perfume</button>
+  <p class="best" style="margin:10px 2px 0">Pick the scent family from the bottle’s notes: citrus, floral, woody, vanilla/sweet and so on. The app works out when it suits best.</p>
+ </div>
+ <div class="grid" id="grid"></div>
+</div>
+<nav><button id="t1" class="on"><span>🌤️</span>Today</button><button id="t2"><span>🧴</span>Perfumes</button></nav>
+<script>
+const CONDS=[["☀️","Sunny"],["⛅","Cloudy"],["🌧️","Rain"],["❄️","Snow"],["💨","Windy"],["🌙","Clear night"]];
+const FAM={
+Citrus:{h:[3,3,2,0,0],d:1,b:"Zesty and bright, it feels cooler in the heat."},
+Fresh:{h:[3,3,2,1,0],d:1,b:"Clean, airy and watery. Easy and refreshing."},
+Green:{h:[2,3,3,1,0],d:1,b:"Crisp leaves and herbs. Natural and light."},
+Fruity:{h:[2,3,2,1,0],d:0,b:"Juicy and playful. Fun for warm days."},
+Floral:{h:[1,3,3,1,0],d:1,b:"Soft petals. Elegant for spring and mild days."},
+Musky:{h:[1,2,3,2,1],d:0,b:"Soft and skin-like. Easy to wear almost anywhere."},
+Woody:{h:[0,1,3,3,2],d:-1,b:"Warm woods. Smooth and grounded in cooler weather."},
+Spicy:{h:[0,1,2,3,3],d:-1,b:"Warm spices. Great when it’s cool or cold."},
+Sweet:{h:[0,0,1,3,3],d:-1,b:"Vanilla and gourmand sweetness. Cosy in the cold."},
+Oriental:{h:[0,0,1,2,3],d:-1,b:"Rich amber and resin. Bold for cold evenings."}};
+const WB=["hot","warm","mild","cool","cold"],WL=["🔥 Hot days","☀️ Warm days","🌤️ Mild days","🧥 Cool days","❄️ Cold days"];
+const OCC={"Everyday":{p:[],a:[]},"Work":{p:["Fresh","Citrus","Musky","Woody","Green","Floral"],a:["Oriental","Sweet"]},"Sport":{p:["Citrus","Fresh","Green"],a:["Oriental","Sweet","Spicy"]},"Evening / date":{p:["Oriental","Sweet","Spicy","Woody","Floral","Musky"],a:["Citrus"]},"Party":{p:["Sweet","Oriental","Fruity","Spicy","Floral"],a:[]}};
+const OE={"Everyday":"🌸","Work":"💼","Sport":"🏃","Evening / date":"🌙","Party":"🎉"};
+let S={items:[],t:22,unit:"C",cond:"Sunny",day:1,occ:"Everyday",n:0,seen:[],place:""};
+try{const r=localStorage.getItem("perfume-v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("perfume-v1",JSON.stringify(S))}catch(e){alert("Storage is full — remove a few photos.")}};
+const $=id=>document.getElementById(id);
+const tC=()=>S.unit==="C"?S.t:(S.t-32)*5/9;
+const band=t=>t<5?4:t<14?3:t<22?2:t<30?1:0;
+$("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+function show(n){$("v1").hidden=n!=1;$("v2").hidden=n!=2;$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";scrollTo(0,0);n==1?suggest():grid()}
+$("t1").onclick=()=>show(1);$("t2").onclick=()=>show(2);
+function wx(){const e=(CONDS.find(c=>c[1]===S.cond)||[""])[0];$("tt").textContent=Math.round(S.t)+"°";$("sky").firstChild.textContent=e+" "+S.cond;$("place").textContent=S.place||"";
+ $("deco").textContent=e;$("season").textContent=seasonLine();$("hero").className="hero "+(({Sunny:"sun","Clear night":"night",Cloudy:"cloud",Rain:"rain",Snow:"snow",Windy:"wind"})[S.cond]||"sun");
+ $("temp").value=Math.round(S.t);$("unit").textContent="°"+S.unit+" → °"+(S.unit==="C"?"F":"C");$("dn").textContent=S.day?"☀️ Daytime (tap for night)":"🌙 Night (tap for day)";
+ $("conds").innerHTML="";CONDS.forEach(([e,n])=>{const b=document.createElement("button");b.className="pill"+(S.cond===n?" on":"");b.textContent=e+" "+n;b.onclick=()=>{S.cond=n;if(n==="Clear night")S.day=0;save();wx();suggest()};$("conds").appendChild(b)})}
+$("temp").oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){S.t=v;save();$("tt").textContent=Math.round(v)+"°";suggest()}};
+$("unit").onclick=()=>{if(S.unit==="C"){S.t=Math.round(S.t*9/5+32);S.unit="F"}else{S.t=Math.round((S.t-32)*5/9);S.unit="C"}save();wx();suggest()};
+$("dn").onclick=()=>{S.day=S.day?0:1;save();wx();suggest()};
+async function load(lat,lon,place){S.lat=lat;const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=auto");const c=(await r.json()).current,w=c.weather_code;
+ S.cond=[71,73,75,77,85,86].includes(w)?"Snow":(w>=51&&w<=67)||(w>=80&&w<=82)||w>=95?"Rain":w<=1?(c.is_day?"Sunny":"Clear night"):"Cloudy";
+ if(c.wind_speed_10m>30&&S.cond!=="Rain"&&S.cond!=="Snow")S.cond="Windy";S.day=c.is_day?1:0;
+ S.t=S.unit==="C"?Math.round(c.temperature_2m):Math.round(c.temperature_2m*9/5+32);S.place=place||"Your location";save();wx();suggest()}
+async function byIP(){try{const j=await (await fetch("https://ipapi.co/json/")).json();if(j.latitude)await load(j.latitude,j.longitude,[j.city,j.country_name].filter(Boolean).join(", "))}catch(e){$("place").textContent="Weather unavailable — adjust below"}}
+function auto(){if(S.loc)return load(S.loc[0],S.loc[1],S.place).catch(()=>{});if(!navigator.geolocation)return byIP();navigator.geolocation.getCurrentPosition(p=>load(p.coords.latitude,p.coords.longitude,"Near you").catch(byIP),byIP,{timeout:10000,enableHighAccuracy:true,maximumAge:60000})}
+$("refresh").onclick=()=>{S.loc=null;save();auto()};
+$("loc").onclick=()=>{S.loc=null;save();$("place").textContent="Updating location…";auto()};
+$("setcity").onclick=async()=>{const q=$("city").value.trim();if(!q)return;try{const j=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(q))).json();const r=j.results&&j.results[0];if(!r){$("place").textContent="City not found";return}S.loc=[r.latitude,r.longitude];await load(r.latitude,r.longitude,r.name+(r.country?", "+r.country:""))}catch(e){$("place").textContent="Couldn't find that city"}};
+Object.keys(FAM).forEach(f=>{const o=document.createElement("option");o.textContent=f;$("nfam").appendChild(o)});
+function shrink(f){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,260/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res(null);im.src=URL.createObjectURL(f)})}
+let PH=null,PS="";
+$("nfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;PH=await shrink(f);$("plab").firstChild.textContent=PH?"✅ Photo added":"📷 Add a photo (optional)"};
+$("addp").onclick=()=>{const n=$("nname").value.trim();if(!n){$("nname").focus();return}S.items.push({id:Date.now()+Math.random(),name:n,f:$("nfam").value,s:$("nstr").value,img:PH,smell:PS});PH=null;PS="";$("banner").hidden=true;$("nname").value="";$("nfile").value="";$("plab").firstChild.textContent="📷 Add a photo (optional)";save();grid()};
+const SE={Summer:"☀️",Autumn:"🍂",Winter:"❄️",Spring:"🌸"};
+function perfSeasons(p){const h=FAM[p.f].h,r=[];if(Math.max(h[0],h[1])>=3)r.push("Summer");if(h[2]>=3)r.push("Spring","Autumn");if(Math.max(h[3],h[4])>=3)r.push("Winter");return r.length?r:["Spring","Autumn"]}
+function curSeason(){const m=new Date().getMonth(),n=!(S.lat<0),k=m===11||m<2?"Winter":m<5?"Spring":m<8?"Summer":"Autumn";return n?k:({Winter:"Summer",Summer:"Winter",Spring:"Autumn",Autumn:"Spring"})[k]}
+function seasonLine(){const cs=curSeason();return SE[cs]+" "+cs+" · feels "+["hot","warm","mild","cool","cold"][band(tC())]}
+function best(p){const F=FAM[p.f];return perfSeasons(p).map(s=>SE[s]+" "+s).join(" · ")+(F.d>0?" · Daytime":F.d<0?" · Evenings":"")}
+function grid(){$("count").textContent=S.items.length+(S.items.length===1?" perfume":" perfumes");const g=$("grid");g.innerHTML="";
+ if(!S.items.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No perfumes yet.<br>Add the ones you own above.</div>';return}
+ S.items.forEach(it=>{const d=document.createElement("div");d.className="it";
+ d.innerHTML='<div class="pic">'+(it.img?'<img src="'+it.img+'" alt="">':"🧴")+'</div><div class="m"><div class="nm"></div><div class="sm best"></div><select data-k="f">'+Object.keys(FAM).map(c=>"<option"+(c===it.f?" selected":"")+">"+c+"</option>").join("")+'</select><select data-k="s">'+["Light","Medium","Strong"].map(c=>"<option"+(c===it.s?" selected":"")+">"+c+"</option>").join("")+'</select><div class="best">Best for: '+best(it)+'</div><button class="x" data-k="del">Remove</button></div>';
+ d.querySelector(".nm").textContent=it.name;d.querySelector(".sm").textContent=it.smell?"Smells like: "+it.smell:"";
+ d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;el.onchange=()=>{if(k==="f")it.f=el.value;if(k==="s")it.s=el.value;save();grid()};if(k==="del")el.onclick=()=>{S.items=S.items.filter(x=>x!==it);save();grid()}});
+ g.appendChild(d)})}
+const rnd=s=>{const x=Math.sin(s)*10000;return x-Math.floor(x)};
+function score(p,b,t,seed){const F=FAM[p.f],o=OCC[S.occ]||OCC.Everyday;let sc=F.h[b]*2;
+ if(S.day&&F.d>0)sc+=1;if(!S.day&&F.d<0)sc+=1;if(S.day&&F.d<0)sc-=.5;
+ if(p.s==="Light"&&b<=1)sc+=1;if(p.s==="Strong"&&b<=1)sc-=1;if(p.s==="Strong"&&b>=3)sc+=1;if(p.s==="Strong"&&S.occ==="Work")sc-=1.5;
+ if(o.p.includes(p.f))sc+=2;if(o.a.includes(p.f))sc-=3;const cs=curSeason(),ps=perfSeasons(p);if(ps.includes(cs))sc+=1.5;else if((cs==="Winter"&&ps.includes("Summer"))||(cs==="Summer"&&ps.includes("Winter")))sc-=1;
+ if((S.seen||[]).includes(p.id))sc-=4;return sc+rnd(seed+p.id%97)*.8}
+function suggest(){const R=$("result");
+ if(!S.items.length){R.innerHTML='<div class="empty">Your collection is empty.<br>Open <b>Perfumes</b> and add the ones you own.</div>';$("again").hidden=true;return}
+ $("again").hidden=false;
+ const t=tC(),b=band(t),d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate()+S.n*13;
+ const r=S.items.map(p=>[score(p,b,t,seed),p]).sort((a,c)=>c[0]-a[0]),top=r[0][1],alts=r.slice(1,3).map(x=>x[1]);S.cur=top.id;
+ const F=FAM[top.f],o=OCC[S.occ]||OCC.Everyday,why="It’s "+curSeason().toLowerCase()+" and "+Math.round(S.t)+"°"+S.unit+(S.day?"":" at night")+", "+top.f.toLowerCase()+" scents work well. "+F.b+(o.p.includes(top.f)&&S.occ!=="Everyday"?" It also suits "+(S.occTxt||S.occ).toLowerCase()+".":"");
+ R.innerHTML='<div class="pick"><div class="bottle">'+(top.img?'<img src="'+top.img+'" alt="">':"🧴")+'</div><div><div class="pname"></div><div class="badges"><span class="badge">'+top.f+'</span><span class="badge o">'+top.s+'</span><span class="badge o">'+perfSeasons(top).map(s=>SE[s]+" "+s).join(" · ")+'</span><span class="badge o">'+OE[S.occ||"Everyday"]+" "+(S.occTxt||S.occ||"Everyday")+'</span></div></div></div><p class="why"></p>'+(alts.length?'<div class="alts" id="alts"></div>':"");
+ R.querySelector(".pname").textContent=top.name;R.querySelector(".why").textContent=(top.smell?"Smells like "+top.smell.replace(/\.$/,"")+". ":"")+why;
+ const A=$("alts");if(A)alts.forEach(p=>{const e=document.createElement("div");e.className="alt";e.innerHTML="<i>🧴</i><b></b><span>"+p.f+"</span>";e.querySelector("b").textContent=p.name;A.appendChild(e)})}
+$("again").onclick=()=>{S.seen=(S.seen||[]).concat(S.cur?[S.cur]:[]).slice(-8);S.n++;save();suggest()};
+function occs(){const w=$("occs");w.innerHTML="";Object.keys(OCC).forEach(o=>{const b=document.createElement("button");b.className="pill"+(S.occ===o&&!S.occTxt?" on":"");b.textContent=OE[o]+" "+o;b.onclick=()=>{S.occ=o;S.occTxt="";S.seen=[];save();occs();suggest()};w.appendChild(b)})}
+function occKey(o){o=(o||"").toLowerCase();if(/sport|gym|run|train|football|soccer|walk|hike|swim|yoga|exercise|workout/.test(o))return"Sport";if(/school|work|meeting|office|class|uni|college|interview|study|lecture/.test(o))return"Work";if(/date|dinner|evening|wedding|night|romantic|restaurant|anniversary/.test(o))return"Evening / date";if(/party|birthday|club|dance|celebrat|concert/.test(o))return"Party";return"Everyday"}
+$("occgo").onclick=()=>{const v=$("occtxt").value.trim();if(!v)return;S.occTxt=v[0].toUpperCase()+v.slice(1);S.occ=occKey(v);S.seen=[];save();occs();suggest()};
+function applyHash(){const h=location.hash;if(h.indexOf("#perfume=")!==0)return;const q=h.slice(9).split(",");let nm="",sm="",img="";try{nm=decodeURIComponent(q[2]||"");sm=decodeURIComponent(q[3]||"");img=decodeURIComponent(q[4]||"")}catch(e){}
+ history.replaceState(null,"",location.pathname);show(2);const b=$("banner");b.hidden=false;
+ if(nm){S.items.push({id:Date.now()+Math.random(),name:nm,f:FAM[q[0]]?q[0]:"Woody",s:["Light","Medium","Strong"].includes(q[1])?q[1]:"Medium",img:img.indexOf("data:image")===0?img:null,smell:sm});save();grid();b.textContent="✨ Added to your perfumes: "+nm+(sm?" — smells like "+sm:"")+". You can change the family or strength on its card."}}
+occs();wx();suggest();auto();addEventListener("hashchange",applyHash);applyHash();document.addEventListener("visibilitychange",()=>{if(!document.hidden)auto()});setInterval(auto,1800000);
+</script></body></html>
